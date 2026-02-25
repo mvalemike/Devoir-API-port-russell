@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Port Russell</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f0f2f5; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tableau de Bord - Port Russell</h1>
+        <button onclick="fetchCatways()">Actualiser la liste</button>
+        
+        <table id="catwayTable">
+            <thead>
+                <tr>
+                    <th># Numéro</th>
+                    <th>Type</th>
+                    <th>État</th>
+                </tr>
+            </thead>
+            <tbody id="list"></tbody>
+        </table>
+    </div>
+
+    <script>
+        async function fetchCatways() {
+            const res = await fetch('/catways');
+            const data = await res.json();
+            const list = document.getElementById('list');
+            list.innerHTML = data.map(c => `
+                <tr>
+                    <td>${c.catwayNumber}</td>
+                    <td>${c.type}</td>
+                    <td>${c.catwayState}</td>
+                </tr>
+            `).join('');
+        }
+        // Charger au démarrage
+        fetchCatways();
+    </script>
+</body>
+</html>

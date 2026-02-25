@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Port Russell - Dashboard</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+    </style>
+</head>
+<body>
+    <h1>Gestion des Catways - Port de Russell</h1>
+    
+    <table id="catwayTable">
+        <thead>
+            <tr>
+                <th>Numéro</th>
+                <th>Type</th>
+                <th>État</th>
+                <th id="actions-header">Actions</th>
+            </tr>
+        </thead>
+        <tbody id="catwayList">
+            </tbody>
+    </table>
+
+    <script>
+        // Fonction pour charger les catways depuis l'API
+        async function loadCatways() {
+            const response = await fetch('http://localhost:3000/api/catways');
+            const catways = await response.json();
+            
+            const list = document.getElementById('catwayList');
+            list.innerHTML = ''; // On vide la liste
+
+            catways.forEach(catway => {
+                list.innerHTML += `
+                    <tr>
+                        <td>${catway.catwayNumber}</td>
+                        <td>${catway.type}</td>
+                        <td>${catway.catwayState}</td>
+                        <td><a href="details.html?id=${catway._id}">Voir Détails</a></td>
+                    </tr>
+                `;
+            });
+        }
+
+        loadCatways();
+    </script>
+</body>
+</html>
